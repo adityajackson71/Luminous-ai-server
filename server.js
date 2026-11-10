@@ -615,5 +615,8 @@ app.post('/api/github-oauth', async (req, res) => {
   }
 });
 
+// Luminous Code agent add-on (keeps existing routes and normal GitHub login intact).
+require('./code-agent')(app, { apiKey: GEMINI_API_KEY, model: GEMINI_MODEL });
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Luminous AI backend running on port ${PORT} (model: ${GEMINI_MODEL})`));
